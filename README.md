@@ -1,2 +1,2 @@
 # FINAL-YEAR-PROJECT
-hi this is our project 
+AI-powered career intelligence platform with job risk prediction, live vacancy finder, and resilience scoring — built with Python, Streamlit, Random Forest & Plotly.
