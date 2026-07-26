@@ -1,0 +1,2 @@
+cd C:\Users\DELL\Downloads\JobRiskProject
+streamlit run dashboard2.py
