@@ -1,0 +1,93 @@
+# ============================================================
+#  Job Automation Risk Assessment & Resiliency Prediction
+#  Configuration File
+# ============================================================
+
+project:
+  name: "Job Automation Risk Assessment System"
+  version: "1.0.0"
+  author: "Lead Data Science Team"
+
+paths:
+  data_dir: "data/"
+  output_dir: "output/"
+  models_dir: "models/"
+  onet_skills_file: "data/onet_skills.csv"
+  onet_tasks_file: "data/onet_tasks.csv"
+  onet_occupations_file: "data/onet_occupations.csv"
+  output_risk_file: "output/job_risk_metrics.csv"
+  output_dim_job: "output/dim_job_info.csv"
+  output_dim_skill: "output/dim_skill_set.csv"
+  model_save_path: "models/resiliency_rf_model.pkl"
+  scaler_save_path: "models/scaler.pkl"
+
+risk_model:
+  routine_task_weight: 0.6
+  data_entry_weight: 0.4
+  # Task categories that count as "routine"
+  routine_keywords:
+    - "enter data"
+    - "record information"
+    - "file documents"
+    - "process transactions"
+    - "sort mail"
+    - "schedule appointments"
+    - "answer phones"
+    - "operate machinery"
+    - "assemble components"
+    - "monitor equipment"
+  # Task categories that count as "data entry"
+  data_entry_keywords:
+    - "input data"
+    - "update records"
+    - "maintain databases"
+    - "transcribe"
+    - "type"
+    - "encode"
+    - "verify data"
+    - "reconcile accounts"
+  risk_bands:
+    low: [0, 30]
+    medium: [30, 60]
+    high: [60, 80]
+    critical: [80, 100]
+
+resiliency_model:
+  target_column: "Resiliency_Score"
+  feature_columns:
+    - "Emotional_Intelligence"
+    - "Complex_Problem_Solving"
+    - "AI_Tool_Proficiency"
+    - "Critical_Thinking"
+    - "Creativity"
+    - "Social_Perceptiveness"
+    - "Adaptability"
+  model_params:
+    n_estimators: 200
+    max_depth: 8
+    min_samples_split: 5
+    min_samples_leaf: 2
+    random_state: 42
+    n_jobs: -1
+  test_size: 0.2
+  cv_folds: 5
+
+power_bi:
+  fact_table: "job_risk_metrics"
+  dimension_tables:
+    - "dim_job_info"
+    - "dim_skill_set"
+  key_metrics:
+    - "Automation_Risk_Score"
+    - "Resiliency_Score"
+    - "Net_Vulnerability_Index"
+  color_palette:
+    critical: "#E63946"
+    high: "#F4A261"
+    medium: "#2A9D8F"
+    low: "#457B9D"
+
+logging:
+  level: "INFO"
+  log_file: "output/system.log"
+  format: "%(asctime)s | %(levelname)s | %(module)s | %(message)s"
